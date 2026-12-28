@@ -54,7 +54,7 @@ test('Board: ziehen, Rückgängig, Neuladen, Abbrechen mit Esc', async () => {
   const mitte = async (s) => p.$eval(s, (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + 22] })
   const zieh = async (ende) => { await p.mouse.move(...await mitte('.bk[data-id="blechreste"]')); await p.mouse.down(); await p.mouse.move(...await mitte('[data-spalte="2"]'), { steps: 8 }); await ende() }
   await zieh(async () => { assert.ok(await p.$('.geist')); await t.shot(p, 'board-ziehen'); await p.keyboard.press('Escape'); await p.mouse.up() })
-  assert.equal(await stufe(p, 'blechreste'), '0'); assert.equal(await p.$('.geist'), null)
+  assert.equal(await stufe(p, 'blechreste'), '0'); await p.waitForFunction(() => !document.querySelector('.geist, .landet'))
   await pause(80)
   await zieh(() => p.mouse.up())
   assert.ok(await p.$('[data-spalte="2"] [data-id="blechreste"]'), 'liegt in Pilot'); assert.match(p.url(), /ansicht=board$/)
@@ -63,6 +63,35 @@ test('Board: ziehen, Rückgängig, Neuladen, Abbrechen mit Esc', async () => {
   await pause(80); await zieh(() => p.mouse.up()); await pause(100); await p.reload()
   assert.ok(await p.$('[data-spalte="2"] [data-id="blechreste"]'), 'bleibt nach Neuladen')
   await navi(p, () => p.click('.bk[data-id="fernwartung"] > a')); assert.match(p.url(), /projekte\/fernwartung/)
+  await t.clean(p)
+})
+
+test('Board: Karte fliegt an ihren Platz, die anderen rücken nach, sie ist danach sichtbar', async () => {
+  const p = await t.open('?ansicht=board', { width: 1280, height: 640 })
+  const los = async (id, spalte) => {
+    const m = await p.$eval(`.bk[data-id="${id}"]`, (e) => { e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return [r.left + 40, r.top + 15] })
+    const z = await p.$eval(`[data-spalte="${spalte}"]`, (e) => { const r = e.getBoundingClientRect(); return [r.left + 60, r.top + 200] })
+    await p.mouse.move(...m); await p.mouse.down(); await p.mouse.move(...z, { steps: 5 }); await p.mouse.up()
+  }
+  const ruhe = () => p.waitForFunction(() => !document.querySelector('.geist, .landet'))
+  const ids = await p.$$eval('[data-spalte="0"] .bk', (l) => l.map((e) => e.dataset.id))
+  // Festhalten, was im Moment des Loslassens anläuft
+  await p.evaluate(() => { window.laeufe = []; const a = Element.prototype.animate; Element.prototype.animate = function (...x) { window.laeufe.push(this.classList.contains('geist') ? 'geist' : 'nachbar'); return a.apply(this, x) } })
+  for (const [i, id] of ids.entries()) {
+    await los(id, 2)
+    if (!i) { const l = await p.evaluate(() => window.laeufe); assert.equal(l.filter((x) => x === 'geist').length, 1); assert.ok(l.includes('nachbar'), 'Nachbarn rücken') }
+    await ruhe()
+    assert.ok(await p.$eval(`[data-spalte="2"] .bk[data-id="${id}"]`, (e) => { const r = e.getBoundingClientRect(), u = e.closest('ul').getBoundingClientRect(); const m = document.querySelector('.meldung').getBoundingClientRect(); return r.top >= u.top - 1 && r.bottom <= u.bottom + 1 && (r.bottom <= m.top || r.right < m.left || r.left > m.right) }), `${id} ist zu sehen, auch neben der Meldung`)
+  }
+  // Schnell hintereinander und mit reduzierter Bewegung bleibt nichts hängen
+  // (gegriffen wird die Karte, die unter der Maus zu sehen ist, das kann eine noch gleitende sein)
+  await los(ids[0], 1)
+  const zweite = await p.evaluate(() => { const r = document.querySelector('[data-spalte="1"] .bk').getBoundingClientRect(); return [r.left + 40, r.top + 60] })
+  await p.mouse.move(...zweite); await p.mouse.down(); const id2 = await p.evaluate((x, y) => document.elementFromPoint(x, y).closest('.bk').dataset.id, ...zweite)
+  await p.mouse.move(1010, 300, { steps: 4 }); await p.mouse.up(); await ruhe()
+  assert.equal(await stufe(p, ids[0] === id2 ? id2 : ids[0]), ids[0] === id2 ? '3' : '1'); assert.equal(await stufe(p, id2), '3')
+  await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]); await los(ids[0], 0)
+  assert.equal(await p.$('.geist, .landet'), null); assert.equal(await stufe(p, ids[0]), '0')
   await t.clean(p)
 })
 

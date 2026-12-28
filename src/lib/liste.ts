@@ -3,6 +3,7 @@ import { bildAdresse } from '../data/bilder'
 import { BEREICHE, PERSONEN, STUFEN, bereichName, person } from '../data/stammdaten'
 import { verschiebe } from './app'
 import { amortisation } from './format'
+import { alsGeist, gleite, lande } from './gleiten'
 import { $, $$, fuelle, menue, mitFokus, setzeHtml } from './ui'
 import { avatar, board, icon, karte, kugel, tabelle } from './vorlagen'
 import * as z from './zustand'
@@ -75,7 +76,11 @@ $('#sortieren').addEventListener('click', (e) => menue(e.currentTarget as HTMLEl
 $('#suche-leeren').addEventListener('click', () => { such.value = ''; setze({ q: '' }, true); such.focus() })
 ergebnis.addEventListener('click', (e) => { if ((e.target as Element).closest('#alles-zeigen')) { leeren(); such.focus() } })
 addEventListener('popstate', () => { lage = liesAdresse(); such.value = lage.q; zeichne() })
-z.beiWechsel((w) => { if (['stufen', 'meilensteine', ''].includes(w)) zeichne() })
+let abgelegt: HTMLElement | null = null // Karte an der Maus, die gerade losgelassen wurde
+z.beiWechsel((w) => {
+  if (w === 'stufen' && lage.ansicht === 'board') { const g = abgelegt; abgelegt = null; gleite(ergebnis, zeichne, g) }
+  else if (['stufen', 'meilensteine', ''].includes(w)) zeichne()
+})
 
 /* ── Board: Karten ziehen (Maus, Stift); ohne Maus über den Phasenknopf der Karte ── */
 let zug: { id: string; karte: HTMLElement; geist: HTMLElement | null; x: number; y: number; dx: number; dy: number; mx: number; my: number; ziel: HTMLElement | null } | null = null
@@ -90,8 +95,7 @@ addEventListener('pointermove', (e) => {
   if (!zug) return
   if (!zug.geist) {
     if (Math.hypot(e.clientX - zug.x, e.clientY - zug.y) < 6) return
-    const g = zug.karte.cloneNode(true) as HTMLElement; g.classList.add('geist'); g.style.width = `${zug.karte.offsetWidth}px`; g.setAttribute('aria-hidden', 'true'); g.removeAttribute('data-id')
-    document.body.append(g); zug.geist = g; zug.karte.classList.add('gezogen'); document.body.classList.add('zieht'); getSelection()?.removeAllRanges(); requestAnimationFrame(schiebe)
+    zug.geist = alsGeist(zug.karte); zug.karte.classList.add('gezogen'); document.body.classList.add('zieht'); getSelection()?.removeAllRanges(); requestAnimationFrame(schiebe)
   }
   zug.mx = e.clientX; zug.my = e.clientY; folge()
 })
@@ -116,8 +120,10 @@ function ende(ablegen: boolean) {
   const { id, geist, karte: k, ziel } = zug; zug = null
   if (!geist) return
   klickSperre = true; setTimeout(() => (klickSperre = false), 50)
-  geist.remove(); k.classList.remove('gezogen'); ziel?.classList.remove('ziel'); document.body.classList.remove('zieht')
-  if (ablegen && ziel) verschiebe(id, +ziel.dataset.spalte!)
+  k.classList.remove('gezogen'); ziel?.classList.remove('ziel'); document.body.classList.remove('zieht')
+  // In derselben Spalte oder daneben losgelassen: Die Karte kehrt an ihren Platz zurück
+  if (ablegen && ziel && +ziel.dataset.spalte! !== z.finde(id)!.stufe) { abgelegt = geist; verschiebe(id, +ziel.dataset.spalte!) }
+  else lande(geist, $$('.bk', ergebnis).find((x) => x.dataset.id === id) ?? null, false)
 }
 addEventListener('pointerup', () => ende(true)); addEventListener('pointercancel', () => ende(false))
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && zug) { e.preventDefault(); ende(false) } })
