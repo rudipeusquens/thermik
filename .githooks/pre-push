@@ -1,0 +1,12 @@
+#!/bin/sh
+# Hält zurück, was nicht öffentlich werden darf: Nach dem Push wäre es schon sichtbar.
+# Wird von „npm ci“ eingeschaltet (package.json, "prepare").
+set -eu
+command -v gitleaks >/dev/null || { echo "gitleaks fehlt: https://github.com/gitleaks/gitleaks/releases" >&2; exit 1; }
+leer=$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')
+while read -r _ neu _ alt; do
+  [ "$neu" = "$leer" ] && continue
+  if [ "$alt" = "$leer" ]; then set -- "$neu" --not --remotes; else set -- "$alt..$neu"; fi
+  node tools/freigabe-pruefen.mjs --commits "$@"
+done
+gitleaks git --redact --no-banner --log-level warn .

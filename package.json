@@ -6,9 +6,11 @@
     "node": ">=22"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
     "preview": "node tools/serve.mjs",
+    "freigabe": "node tools/freigabe-pruefen.mjs && gitleaks git --redact --no-banner .",
     "test": "node --test --test-concurrency=2 \"tests/*.test.mjs\""
   },
   "dependencies": {

@@ -1,27 +1,62 @@
-name: GitHub Pages
+name: Prüfen und veröffentlichen
 on:
   push: { branches: [main] }
+  pull_request:
   workflow_dispatch:
-permissions: { contents: read, pages: write, id-token: write }
-concurrency: { group: pages, cancel-in-progress: true }
+permissions: { contents: read }
+concurrency: { group: "pages-${{ github.ref }}", cancel-in-progress: true }
+
+# Actions sind auf einen festen Commit gesetzt, damit niemand sie nachträglich austauschen kann
 jobs:
-  build:
+  freigabe:
+    name: Nichts Internes im Repo
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - uses: actions/configure-pages@v5
-        id: pages
-      - run: npm ci
-      - run: npm run build
-        env: { BASE_ROOT: "${{ steps.pages.outputs.base_path }}" }
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
-  deploy:
-    needs: build
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - run: node tools/freigabe-pruefen.mjs
+      - name: Zugangsdaten in der ganzen Historie suchen
+        env:
+          VERSION: 8.30.1
+          SUMME: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLo gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SUMME  gitleaks.tar.gz" | sha256sum -c
+          tar xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact --no-banner "$GITHUB_WORKSPACE"
+
+  test:
+    name: Bauen und testen
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: read, pages: read }
+    env: { CHROME_PATH: /usr/bin/google-chrome }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      # Liefert den Pfad: leer bei eigener Domain, sonst /<repo>
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        id: pages
+      - run: echo "BASE_ROOT=${{ steps.pages.outputs.base_path }}" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run build
+      - run: node tools/freigabe-pruefen.mjs --dist
+      - run: npm test
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main'
+        with: { path: dist }
+
+  veroeffentlichen:
+    name: Veröffentlichen
+    needs: [freigabe, test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: d
