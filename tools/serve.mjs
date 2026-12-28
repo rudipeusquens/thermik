@@ -9,7 +9,7 @@ const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 export const BASE = (process.env.BASE_ROOT ?? '/thermik').replace(/\/$/, '')
 const TYPEN = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' }
 
-// Port 3000 kann auf diesem Server über nginx öffentlich erreichbar sein: nur direkte lokale Aufrufe zulassen.
+// Die Vorschau ist nur für den eigenen Rechner: Aufrufe über einen Proxy oder fremden Hostnamen abweisen.
 const LOKAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i
 const ueberProxy = ({ headers: h }) => Boolean(h['x-forwarded-for'] || h['x-real-ip'] || h.forwarded || h['cf-connecting-ip'] || !LOKAL.test(h.host ?? ''))
 
