@@ -75,6 +75,19 @@ test('Einstellungen: Farben und Dichte bleiben, Änderungen zurücksetzen', asyn
   await t.clean(p)
 })
 
+test('Eingebettet startet Thermik hell, eine eigene Wahl geht vor', async () => {
+  const p = await t.open('', { scheme: 'dark' })
+  const grund = (f) => f.evaluate(() => getComputedStyle(document.body).backgroundColor), dunkel = await grund(p)
+  await p.evaluate((src) => { const f = document.createElement('iframe'); f.src = src; f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%'; document.body.append(f) }, `${t.url}zeitplan/`)
+  const f = await (await p.waitForSelector('iframe')).contentFrame(); await f.waitForSelector('a.unten')
+  const hell = await grund(f); assert.notEqual(hell, dunkel)
+  await Promise.all([f.waitForNavigation(), f.evaluate(() => document.querySelector('a.unten').click())])
+  await f.waitForSelector('[data-wert=hell][aria-pressed=true]'); assert.equal(await grund(f), hell, 'bleibt hell auf der nächsten Seite')
+  await f.evaluate(() => document.querySelector('[data-wert=system]').click()); assert.equal(await grund(f), dunkel, 'eigene Wahl')
+  await Promise.all([f.waitForNavigation(), f.evaluate(() => location.reload())]); assert.equal(await grund(f), dunkel, 'Wahl bleibt')
+  await t.clean(p)
+})
+
 test('Kompakte Karten: Fußzeile bleibt in der Karte, auch bei Verzug', async () => {
   const p = await t.open('einstellungen/'); await p.click('[data-wert=kompakt]'); await p.goto(t.url)
   for (const b of [1280, 1440, 1920]) { await p.setViewport({ width: b, height: 900 }); assert.deepEqual(await p.$$eval('.karte', (l) => l.filter((k) => k.querySelector('.avatar').getBoundingClientRect().right > k.getBoundingClientRect().right + 1).map((k) => k.dataset.id)), [], `${b}`) }

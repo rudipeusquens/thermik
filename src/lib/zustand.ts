@@ -72,7 +72,8 @@ export const vergleich = () => bekannt(lies('vergleich')).slice(0, MAX_VERGLEICH
 /** nurWennBekannt: ein Link ohne ein einziges gültiges Projekt löscht die eigene Auswahl nicht */
 export const setzeVergleich = (l: string[], nurWennBekannt = false) => { const n = bekannt(l).slice(0, MAX_VERGLEICH); if (n.length || !nurWennBekannt) schreib('vergleich', n) }
 export const dauerhaft = () => { try { return !!localStorage } catch { return false } }
-export const einstellungen = () => ({ thema: 'system', dichte: 'normal', ...lies('einstellungen') })
+/** Eingebettet in eine andere Seite startet Thermik hell, sonst folgt es dem Gerät. Eine eigene Wahl geht immer vor. */
+export const einstellungen = () => ({ thema: self !== top ? 'hell' : 'system', dichte: 'normal', ...lies('einstellungen') })
 export function stelleEin(k: 'thema' | 'dichte', w: string) {
   schreib('einstellungen', { ...lies('einstellungen'), [k]: w })
   document.documentElement.dataset[k] = w
