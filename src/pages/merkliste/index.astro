@@ -1,0 +1,9 @@
+---
+import Rahmen from '../../layouts/Rahmen.astro'
+import Ic from '../../components/Ic.astro'
+---
+<Rahmen titel="Merkliste" seite="merkliste">
+  <header class="kopf"><h1>Merkliste</h1><span class="ende" id="m-knoepfe" hidden><button class="knopf" id="m-vergleich"><Ic n="vergleich" /><span>Vergleichen</span></button><button class="knopf" id="m-kopieren"><Ic n="kopieren" />Als Text kopieren</button><button class="knopf" id="m-leeren"><Ic n="loeschen" />Leeren</button></span></header>
+  <div class="ergebnis" id="m-inhalt"></div>
+  <script>import '../../lib/merkliste'</script>
+</Rahmen>

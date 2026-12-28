@@ -1,0 +1,50 @@
+---
+import Rahmen from '../../layouts/Rahmen.astro'
+import Ic from '../../components/Ic.astro'
+import Bild from '../../components/Bild.astro'
+import { PROJEKTE } from '../../data/projekte'
+import { bildAdresse } from '../../data/bilder'
+import { person } from '../../data/stammdaten'
+import { VORGABE, mitStufe } from '../../lib/zustand'
+import { amortText, euro } from '../../lib/format'
+import { THEMEN, aehnliche, avatar, bereich, link, meilensteine, mini, stufenTafel, verlauf } from '../../lib/vorlagen'
+export const getStaticPaths = () => PROJEKTE.map((v) => ({ params: { id: v.id }, props: { v } }))
+const { v } = Astro.props
+const b = import.meta.env.BASE_URL, s = mitStufe(v), alle = PROJEKTE.map((x) => mitStufe(x)), i = PROJEKTE.indexOf(v), n = PROJEKTE.length
+const gemerkt = VORGABE.merkliste.includes(v.id), verglichen = VORGABE.vergleich.includes(v.id)
+const anteil = Math.round((v.ausgegeben / v.budget) * 100)
+---
+<Rahmen titel={v.titel} seite="projekte" beschreibung={v.kurz}>
+  <article class="detail" data-detail={v.id}>
+    <header class="kopf">
+      <a class="knopf" id="zurueck" href={b}><Ic n="zurueck" />Alle Projekte</a>
+      <span class="blaettern"><a class="symbolknopf" data-schritt="k" href={link(PROJEKTE[(i + n - 1) % n])} aria-label="Voriges Projekt" title="Voriges Projekt"><Ic n="links" /></a><span id="position">{i + 1} von {n}</span><a class="symbolknopf" data-schritt="j" href={link(PROJEKTE[(i + 1) % n])} aria-label="Nächstes Projekt" title="Nächstes Projekt"><Ic n="rechts" /></a></span>
+      <span class="ende"><button class="knopf" data-merken={v.id} aria-pressed={String(gemerkt)}><Ic n="merken" /><span>{gemerkt ? 'Gemerkt' : 'Merken'}</span></button><button class="knopf" data-vergleichen={v.id} aria-pressed={String(verglichen)}><Ic n="vergleich" /><span>{verglichen ? 'Im Vergleich' : 'Vergleichen'}</span></button></span>
+    </header>
+    <div class="detail-raster">
+      <div class="detail-rolle"><div class="detail-haupt">
+        <h1>{v.titel}</h1>
+        <p class="vorspann">{v.kurz}</p>
+        <div class="galerie">{v.bilder.map(([, t], j) => <button data-bild={j} aria-label={`Bild vergrößern: ${t}`}><Bild v={v} nummer={j + 1} laden={j ? 'lazy' : 'eager'} /><span class="lupe"><Ic n="gross" /></span></button>)}</div>
+        <section><h2>Verlauf</h2><div id="verlauf" set:html={verlauf(s)} /></section>
+        <section class="worum"><h2>Beschreibung</h2><div>{v.text.map((t) => <p>{t}</p>)}<p class="ziel"><b>Ziel</b>{v.ziel}</p></div></section>
+        <section><h2>Meilensteine <span class="zahl" id="m-zahl"></span></h2><div id="meilensteine" set:html={meilensteine(s)} /></section>
+        <section><h2>Ähnliche Projekte</h2><ul class="minis" id="aehnlich" set:html={aehnliche(s, alle).map(({ o, gleich }) => mini(o, bildAdresse(o), gleich.length ? `Gemeinsam: ${gleich.map((t) => THEMEN[t]).join(', ')}` : '')).join('')} /></section>
+      </div></div>
+      <aside class="eigenschaften" aria-label="Eigenschaften">
+        <div id="tafel" set:html={stufenTafel(s)} />
+        <dl>
+          <div><dt>Bereich</dt><dd set:html={bereich(v.bereich)} /></div>
+          <div><dt>Verantwortlich</dt><dd class="person"><Fragment set:html={avatar(v.person)} /><span>{person(v.person).name}<small>{person(v.person).rolle}</small></span></dd></div>
+          <div><dt>Standort</dt><dd>{v.standort}</dd></div>
+          <div><dt>Budget</dt><dd>{euro(v.budget)}<span class:list={['meter', { ueber: anteil > 100 }]} role="img" aria-label={`${anteil} Prozent ausgegeben`}><i style={`width:${Math.min(100, anteil)}%`}></i></span><small>{euro(v.ausgegeben)} ausgegeben, {anteil}&nbsp;%</small></dd></div>
+          <div><dt>Jährlicher Nutzen</dt><dd>{euro(v.nutzen)}<small>Amortisation nach {amortText(v)}</small></dd></div>
+        </dl>
+        <label class="notiz"><span>Notiz</span><textarea id="notiz" rows="4" placeholder="Nur in diesem Browser gespeichert"></textarea><small id="notiz-stand" role="status"></small></label>
+      </aside>
+    </div>
+    <dialog id="leuchtkasten" aria-label="Bilder"><img alt="" /><p><span id="lk-text"></span><span id="lk-zahl"></span></p>
+      <button class="lk-zu" aria-label="Schließen" title="Schließen (Esc)"><Ic n="zu" /></button><button class="lk-vor" data-um="-1" aria-label="Voriges Bild"><Ic n="links" /></button><button class="lk-nach" data-um="1" aria-label="Nächstes Bild"><Ic n="rechts" /></button></dialog>
+  </article>
+  <script>import '../../lib/detail'</script>
+</Rahmen>

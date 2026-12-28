@@ -1,0 +1,17 @@
+---
+import Rahmen from '../../layouts/Rahmen.astro'
+import Ic from '../../components/Ic.astro'
+import { BEREICHE } from '../../data/stammdaten'
+const seg = (l: string[][], an: string) => l.map(([w, n]) => [w, n, String(w === an)])
+---
+<Rahmen titel="Zeitplan" seite="zeitplan">
+  <section class="zeitplan">
+    <header class="kopf"><h1>Zeitplan</h1><ul class="zp-legende" id="zp-legende" hidden>{BEREICHE.map((b) => <li><i class="farbe" data-b={b.id}></i>{b.name}</li>)}</ul>
+      <span class="ende"><label class="schalter"><input type="checkbox" id="mit-ms" /><span class="kasten"><Ic n="haken" /></span>Meilensteine</label>
+      <button class="knopf" id="gruppieren" aria-haspopup="menu"><Ic n="dichte" /><span></span><Ic n="runter" k="klein" /></button>
+      <div class="segmente" id="zoom" role="group" aria-label="Zoom">{seg([['quartale', 'Quartale'], ['monate', 'Monate']], 'quartale').map(([w, n, a]) => <button data-wert={w} aria-pressed={a}>{n}</button>)}</div></span>
+    </header>
+    <div class="zp" id="zp" tabindex="0" role="region" aria-label="Zeitplan, waagrecht scrollbar"></div>
+  </section>
+  <script>import '../../lib/zeitplan'</script>
+</Rahmen>

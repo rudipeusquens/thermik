@@ -1,0 +1,47 @@
+---
+import '@fontsource-variable/mona-sans/standard.css'
+import '../styles/app.css'
+import Logo from '../components/Logo.astro'
+import Ic from '../components/Ic.astro'
+import Symbole from '../components/Symbole.astro'
+import { FIRMA } from '../data/stammdaten'
+import { VORGABE } from '../lib/zustand'
+import schrift from '@fontsource-variable/mona-sans/files/mona-sans-latin-standard-normal.woff2?url'
+const { titel, seite, beschreibung = 'Projekte von der Idee bis in den Betrieb verfolgen.' } = Astro.props
+const b = import.meta.env.BASE_URL
+const nav = [['projekte', 'Projekte', ''], ['zeitplan', 'Zeitplan', 'zeitplan/'], ['auswertung', 'Auswertung', 'auswertung/'], ['vergleich', 'Vergleich', 'vergleich/'], ['merkliste', 'Merkliste', 'merkliste/']]
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titel === 'Thermik' ? 'Thermik' : `${titel} – Thermik`}</title>
+  <meta name="description" content={beschreibung}>
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href={schrift}>
+  <link rel="icon" type="image/svg+xml" href={`${b}favicon.svg`}>
+  <script is:inline>
+    try { var e = JSON.parse(localStorage.getItem('thermik:einstellungen')) || {}; for (var k in e) document.documentElement.dataset[k] = e[k] } catch (_) {}
+  </script>
+  {nav.filter(([id]) => id !== seite).map(([, , pfad]) => <link rel="prefetch" href={b + pfad}>)}
+</head>
+<body>
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+  <Symbole />
+  <div class="leiste">
+    <a class="marke" href={b} aria-label="Thermik, zu allen Projekten"><Logo /><span><b>Thermik</b><small>{FIRMA}</small></span></a>
+    <button class="suchknopf" data-palette aria-haspopup="dialog"><Ic n="suche" /><span>Suchen</span></button>
+    <nav aria-label="Hauptnavigation">
+      {nav.map(([id, name, pfad]) => <a href={b + pfad} aria-current={seite === id ? 'page' : undefined}><Ic n={id === 'merkliste' ? 'merken' : id} /><span>{name}</span>{['vergleich', 'merkliste'].includes(id) && <span class="zahl" data-zahl={id}>{VORGABE[id as 'vergleich' | 'merkliste'].length}</span>}</a>)}
+      <a class="unten" href={`${b}einstellungen/`} aria-current={seite === 'einstellungen' ? 'page' : undefined}><Ic n="einstellungen" /><span>Einstellungen</span></a>
+    </nav>
+    <script is:inline>/* Zähler vor dem ersten Bild richtigstellen */
+      try { document.querySelectorAll('[data-zahl]').forEach(function (e) { var l = JSON.parse(localStorage.getItem('thermik:' + e.dataset.zahl)); if (l) { e.textContent = l.length; e.hidden = !l.length } }) } catch (_) {}</script>
+  </div>
+  <main id="inhalt" tabindex="-1"><slot /></main>
+  <dialog id="palette" aria-label="Suchen"><div class="p-feld"><Ic n="suche" /><input type="text" role="combobox" aria-expanded="true" aria-controls="p-liste" aria-autocomplete="list" autocomplete="off" spellcheck="false" /><button class="symbolknopf" data-zu aria-label="Schließen" title="Schließen (Esc)"><Ic n="zu" /></button></div><div id="p-liste" role="listbox" aria-label="Treffer"></div><p class="p-leer" hidden></p></dialog>
+  <div id="meldungen" role="status" aria-live="polite"></div>
+  <script>import '../lib/app'</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+---
+const { n, k = '' } = Astro.props
+---
+<svg class:list={['i', k]} aria-hidden="true"><use href={`#i-${n}`}/></svg>

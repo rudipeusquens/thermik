@@ -1,0 +1,8 @@
+---
+// Icon-Vorrat (Lucide) als Symbole, damit auch im Browser erzeugtes HTML sie nutzen kann
+import { ArrowDownWideNarrow, ArrowLeft, BookmarkCheck, Bookmark, CalendarRange, ChartNoAxesCombined, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Columns3, Copy, GitCompareArrows, Layers, LayoutGrid, Link, Maximize2, Monitor, Moon, Plus, RotateCcw, Rows3, Search, Settings2, Sun, Table2, Trash2, X } from '@lucide/astro'
+const A = { sortieren: ArrowDownWideNarrow, zurueck: ArrowLeft, merken: Bookmark, gemerkt: BookmarkCheck, zeitplan: CalendarRange, auswertung: ChartNoAxesCombined, haken: Check, runter: ChevronDown, links: ChevronLeft, rechts: ChevronRight, uhr: Clock, board: Columns3, kopieren: Copy, vergleich: GitCompareArrows, projekte: Layers, karten: LayoutGrid, link: Link, gross: Maximize2, system: Monitor, dunkel: Moon, plus: Plus, neu: RotateCcw, dichte: Rows3, suche: Search, einstellungen: Settings2, hell: Sun, tabelle: Table2, loeschen: Trash2, zu: X }
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  {Object.entries(A).map(([n, I]) => <symbol id={`i-${n}`} viewBox="0 0 24 24"><I size={24} stroke-width={1.8} /></symbol>)}
+</svg>

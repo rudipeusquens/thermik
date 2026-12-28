@@ -1,0 +1,27 @@
+---
+import Rahmen from '../layouts/Rahmen.astro'
+import Ic from '../components/Ic.astro'
+import { PROJEKTE } from '../data/projekte'
+import { bildAdresse } from '../data/bilder'
+import { VORGABE, mitStufe } from '../lib/zustand'
+import { karte } from '../lib/vorlagen'
+// Reihenfolge und Merkzeichen wie nach dem ersten Zeichnen im Browser
+const l = PROJEKTE.map((v) => mitStufe(v)).sort((a, b) => b.termine[0].localeCompare(a.termine[0]) || a.nr - b.nr), w = { gemerkt: VORGABE.merkliste, verglichen: VORGABE.vergleich }
+---
+<Rahmen titel="Projekte" seite="projekte">
+  <div class="liste-seite" id="liste-seite">
+    <script is:inline>/* Weicht die Ansicht vom gebauten HTML ab, erst nach dem ersten Zeichnen zeigen (kein Aufblitzen der Karten) */
+      if (location.search) document.currentScript.parentElement.style.visibility = 'hidden'</script>
+    <aside class="filter" aria-label="Filter"><header class="kopf"><h2>Filter</h2><button class="textknopf" id="filter-leeren" hidden>Zurücksetzen</button></header><div class="filter-liste" id="filter"></div></aside>
+    <section class="haupt">
+      <header class="kopf">
+        <h1>Projekte <span class="zahl" id="anzahl" role="status">{l.length}</span></h1>
+        <label class="suchfeld"><Ic n="suche" /><input id="suche" type="search" placeholder="Titel, Text, Person oder Standort" aria-label="Projekte durchsuchen" autocomplete="off" spellcheck="false" /><button id="suche-leeren" type="button" aria-label="Suche leeren" title="Suche leeren" hidden><Ic n="zu" /></button></label>
+        <button class="knopf" id="sortieren" aria-haspopup="menu"><Ic n="sortieren" /><span></span><Ic n="runter" k="klein" /></button>
+        <div class="segmente" id="ansicht" role="group" aria-label="Ansicht">{[['karten', 'Karten'], ['tabelle', 'Tabelle'], ['board', 'Board']].map(([w, n]) => <button data-wert={w} title={n} aria-pressed={String(w === 'karten')}><Ic n={w} />{n}</button>)}</div>
+      </header>
+      <div id="ergebnis" class="ergebnis"><ul class="karten" set:html={l.map((v) => karte(v, w, bildAdresse(v))).join('')} /></div>
+    </section>
+  </div>
+  <script>import '../lib/liste'</script>
+</Rahmen>

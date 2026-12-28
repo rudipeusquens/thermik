@@ -1,0 +1,5 @@
+---
+import { bildAdresse } from '../data/bilder'
+const { v, nummer = 1, laden = 'lazy' } = Astro.props
+---
+<img src={bildAdresse(v, nummer)} alt={v.bilder[nummer - 1][1]} width="1200" height="675" loading={laden} />

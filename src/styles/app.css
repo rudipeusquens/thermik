@@ -1,0 +1,284 @@
+/* Thermik – Gestaltung
+   Farben: Patina (Marke), Nebel (Grund), Papier (Fläche), Tanne (Text), Glut (heute und Verzug).
+   Schrift: Mona Sans, eine Familie; Überschriften nutzen die Breitenachse. Größen 12 / 13 / 14 / 16 / 20 / 30. */
+:root {
+  color-scheme: light;
+  --grund: #e3eeea; --flaeche: #ffffff; --flaeche-2: #f3f8f6; --hebt: #ffffff;
+  --hover: rgb(8 85 74 / .06); --auswahl: rgb(8 85 74 / .11);
+  --linie: #e0eae6; --linie-stark: #c3d4ce; --rahmen: #cfdfd9;
+  --tinte: #0f2622; --text: #334a45; --leise: #566d67;
+  --marke: #08695c; --marke-hover: #0a5449; --auf-marke: #ffffff; --marke-hell: #d8ede7;
+  --glut: #bf3f1b; --glut-hell: #fdebe4; --treffer: #ffe49a;
+  --s0: #86b8ae; --s1: #58a092; --s2: #2c8576; --s3: #08695c; --s4: #0a4a42;
+  --schatten: 0 1px 2px rgb(10 74 66 / .07); --schwebt: 0 12px 32px rgb(10 50 44 / .18), 0 0 0 1px rgb(10 74 66 / .09);
+  --b-produkt: #1d8272; --b-fertigung: #d59a2b; --b-service: #3a78b5; --b-logistik: #c9603f; --b-vertrieb: #7f5ba6;
+  --kopf: 56px; --leiste: 224px; --karte: 268px; --zeile: 48px;
+  --schrift: "Mona Sans Variable", "Mona Sans", system-ui, sans-serif;
+}
+/* Dunkelwerte an einer Stelle; das Skript im Kopf setzt data-thema, „System“ regelt die zweite Regel */
+:root[data-thema="dunkel"] {
+  color-scheme: dark;
+  --grund: #0a1514; --flaeche: #11201e; --flaeche-2: #172927; --hebt: #1b302d;
+  --hover: rgb(170 230 215 / .06); --auswahl: rgb(170 230 215 / .12);
+  --linie: #21352f; --linie-stark: #3a534c; --rahmen: #243a35;
+  --tinte: #ecf6f3; --text: #c3d5d0; --leise: #8fa8a1;
+  --marke: #84cfbf; --marke-hover: #a5e0d3; --auf-marke: #08241f; --marke-hell: #1d3d37;
+  --glut: #ff9270; --glut-hell: #3a211a; --treffer: #6b5410;
+  --s0: #2f6b62; --s1: #3f8c7f; --s2: #57ae9e; --s3: #84cfbf; --s4: #c2efe3;
+  --schatten: none; --schwebt: 0 14px 40px rgb(0 0 0 / .5), 0 0 0 1px rgb(170 230 215 / .13);
+  --b-produkt: #3fa593; --b-fertigung: #dba943; --b-service: #6a9fd4; --b-logistik: #de8160; --b-vertrieb: #a585ca;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-thema="hell"]):not([data-thema="dunkel"]) { /* dieselben Werte wie oben */
+  color-scheme: dark;
+  --grund: #0a1514; --flaeche: #11201e; --flaeche-2: #172927; --hebt: #1b302d;
+  --hover: rgb(170 230 215 / .06); --auswahl: rgb(170 230 215 / .12);
+  --linie: #21352f; --linie-stark: #3a534c; --rahmen: #243a35;
+  --tinte: #ecf6f3; --text: #c3d5d0; --leise: #8fa8a1;
+  --marke: #84cfbf; --marke-hover: #a5e0d3; --auf-marke: #08241f; --marke-hell: #1d3d37;
+  --glut: #ff9270; --glut-hell: #3a211a; --treffer: #6b5410;
+  --s0: #2f6b62; --s1: #3f8c7f; --s2: #57ae9e; --s3: #84cfbf; --s4: #c2efe3;
+  --schatten: none; --schwebt: 0 14px 40px rgb(0 0 0 / .5), 0 0 0 1px rgb(170 230 215 / .13);
+  --b-produkt: #3fa593; --b-fertigung: #dba943; --b-service: #6a9fd4; --b-logistik: #de8160; --b-vertrieb: #a585ca;
+ } }
+:root[data-dichte="kompakt"] { --karte: 212px; --zeile: 38px; --kopf: 50px }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html, body { height: 100% }
+body { margin: 0; display: grid; grid-template-columns: var(--leiste) minmax(0, 1fr); overflow: hidden; background: var(--grund); color: var(--text); font: 400 14px/1.5 var(--schrift); -webkit-font-smoothing: antialiased; scrollbar-color: var(--linie-stark) transparent }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0 }
+h1, h2, h3, b, strong { color: var(--tinte); font-weight: 600 }
+ul, ol { list-style: none } fieldset { border: 0; min-width: 0 }
+a { color: inherit; text-decoration: none }
+button, input, textarea { font: inherit; color: inherit }
+button { background: none; border: 0; padding: 0; cursor: pointer }
+img { display: block; width: 100%; height: auto }
+small { font-size: 12px; color: var(--leise) }
+.leise { color: var(--leise) }
+.i { width: 16px; height: 16px; flex: none } .i.klein { width: 13px; height: 13px; opacity: .7 }
+:focus-visible { outline: 2px solid var(--marke); outline-offset: 2px; border-radius: 6px }
+main:focus { outline: none }
+::selection { background: var(--marke-hell); color: var(--tinte) }
+mark { background: var(--treffer); color: var(--tinte); border-radius: 3px; box-shadow: 0 0 0 1px var(--treffer) }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.sprung { position: fixed; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; border-radius: 8px; background: var(--marke); color: var(--auf-marke) } .sprung:focus { top: 12px }
+.zahl { font-size: 13px; font-weight: 500; color: var(--leise)}
+.ende { margin-left: auto; display: flex; align-items: center; gap: 8px }
+
+/* ── Status-Kugel ── */
+.kugel { width: 16px; height: 16px; flex: none; overflow: visible; --k: var(--s2) }
+.kugel.gross { width: 26px; height: 26px } .kugel.riesig { width: 52px; height: 52px }
+.k-ring { fill: none; stroke: var(--k) } .k-fuell { fill: var(--k) }
+.k-ring { stroke-width: 16 } .riesig .k-ring { stroke-width: 12 } .gross .k-ring { stroke-width: 14 }
+.kugel[data-s="0"] { --k: var(--s1) } .kugel[data-s="0"] .k-ring { stroke-dasharray: 31 23.98 }
+.kugel[data-s="1"] { --k: var(--s1) }
+.kugel[data-s="2"] { --k: var(--s2) }
+.kugel[data-s="3"] { --k: var(--s3) }
+.kugel[data-s="4"] { --k: var(--s4) }
+.fuellt .k-fuell { transition: fill .6s }
+.fuellt .k-ring { transition: stroke .6s; transform-origin: 80px 80px; animation: puls .6s ease-out }
+@keyframes puls { 40% { transform: scale(1.14) } }
+
+/* ── Leiste ── */
+.leiste { display: flex; flex-direction: column; gap: 14px; padding: 16px 12px 14px 14px; min-height: 0; overflow-y: auto }
+.marke { display: flex; align-items: center; gap: 11px; padding: 2px 6px; border-radius: 8px }
+.logo { color: var(--marke); flex: none }
+.marke b { display: block; font-size: 17px; font-weight: 700; font-stretch: 118%; letter-spacing: -.01em; line-height: 1.15 }
+.marke small { display: block; white-space: nowrap }
+.suchknopf { display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 8px 0 10px; border-radius: 9px; background: var(--flaeche); box-shadow: 0 0 0 1px var(--rahmen); color: var(--leise) }
+.suchknopf:hover { box-shadow: 0 0 0 1px var(--linie-stark); color: var(--tinte) }
+.leiste nav { display: flex; flex-direction: column; gap: 2px; flex: 1 }
+.leiste nav a { display: flex; align-items: center; gap: 10px; height: 34px; flex: none; padding: 0 10px; border-radius: 9px; font-weight: 500 }
+.leiste nav a:hover { background: var(--hover); color: var(--tinte) }
+.leiste nav a[aria-current] { background: var(--auswahl); color: var(--tinte); font-weight: 600 } .leiste nav a[aria-current] .i { color: var(--marke) }
+.leiste nav .zahl { margin-left: auto; color: inherit } .leiste nav .unten { margin-top: auto }
+
+/* ── Fläche und Kopf ── */
+main { display: flex; flex-direction: column; min-width: 0; min-height: 0; margin: 8px 8px 8px 0; background: var(--flaeche); border: 1px solid var(--rahmen); border-radius: 14px; overflow: hidden }
+main > section, main > article { flex: 1; min-height: 0; display: flex; flex-direction: column }
+.kopf { flex: none; display: flex; align-items: center; gap: 10px; min-height: var(--kopf); padding: 0 20px; border-bottom: 1px solid var(--linie) }
+.kopf h1 { font-size: 16px; font-stretch: 108%; white-space: nowrap; margin-right: 6px } .kopf h1 .zahl { margin-left: 5px; font-stretch: 100% }
+.knopf { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--linie-stark); background: var(--flaeche); color: var(--tinte); font-size: 13px; font-weight: 500; white-space: nowrap }
+.knopf:hover { background: var(--flaeche-2); border-color: var(--leise) } .knopf[aria-expanded="true"] { background: var(--auswahl) }
+.knopf[aria-pressed="true"] { background: var(--marke-hell); border-color: transparent } .knopf[aria-pressed="true"] .i { color: var(--marke); fill: color-mix(in srgb, var(--marke) 30%, transparent) }
+.knopf.haupt { background: var(--marke); border-color: var(--marke); color: var(--auf-marke); font-weight: 600 } .knopf.haupt:hover { background: var(--marke-hover); border-color: var(--marke-hover) }
+.symbolknopf { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: var(--text); flex: none } .symbolknopf:hover { background: var(--hover); color: var(--tinte) }
+.textknopf { font-size: 13px; font-weight: 500; color: var(--marke); border-radius: 4px } .textknopf:hover { text-decoration: underline; text-underline-offset: 3px }
+.segmente { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--auswahl) }
+.segmente button { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap } .segmente button:hover { color: var(--tinte) }
+.segmente button[aria-pressed="true"] { background: var(--hebt); color: var(--tinte); box-shadow: 0 1px 2px rgb(10 50 44 / .16) } .segmente [aria-pressed="true"] .i { color: var(--marke) }
+.suchfeld { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 8px 0 11px; border-radius: 8px; background: var(--flaeche-2); border: 1px solid transparent; color: var(--leise); cursor: text }
+.suchfeld:hover { border-color: var(--linie-stark) } .suchfeld:focus-within { background: var(--flaeche); border-color: var(--marke) } 
+.suchfeld input::-webkit-search-cancel-button { display: none }
+.suchfeld input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; color: var(--tinte) } input::placeholder, textarea::placeholder { color: var(--leise); opacity: 1 }
+.schalter { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; padding: 6px; cursor: pointer; white-space: nowrap }
+
+/* Kästchen */
+label:has(> .kasten) { position: relative } label:has(> .kasten) > input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+.kasten { display: grid; place-items: center; width: 16px; height: 16px; flex: none; border: 1.5px solid var(--linie-stark); border-radius: 5px; background: var(--flaeche); color: transparent }
+.kasten .i { width: 12px; height: 12px; stroke-width: 3 } label:hover > .kasten { border-color: var(--leise) }
+input:checked + .kasten { background: var(--marke); border-color: var(--marke); color: var(--auf-marke) }
+label:has(> .kasten):has(input:focus-visible) { outline: 2px solid var(--marke); outline-offset: -1px; border-radius: 7px }
+
+/* ── Liste ── */
+.liste-seite { flex: 1; min-height: 0; display: grid; grid-template-columns: 236px minmax(0, 1fr) }
+.filter { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--linie) } .filter .kopf { justify-content: space-between } .filter h2 { font-size: 14px }
+.filter-liste { flex: 1; overflow-y: auto; padding: 14px 10px 24px; scrollbar-width: thin } .filter fieldset + fieldset { margin-top: 18px }
+.filter legend { padding: 0 10px 5px; font-size: 13px; font-weight: 500; color: var(--leise) }
+.filter label { display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 10px; border-radius: 7px } .filter label:hover { background: var(--hover) }
+.f-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .filter label:has(:checked) .f-name { color: var(--tinte); font-weight: 600 } .filter .null:not(:has(:checked)) { color: var(--leise) } .filter .null:not(:has(:checked)) :is(.kugel, .farbe, .kasten) { opacity: .5 } .filter .null:not(:has(:checked)) .avatar { background: var(--auswahl) }
+.filter .avatar { width: 20px; height: 20px; font-size: 9px }
+.haupt { display: flex; flex-direction: column; min-width: 0; min-height: 0 }
+.knopf.haupt { display: inline-flex; flex-direction: row }
+#anzahl { display: inline-block; min-width: 66px } #sortieren { min-width: 220px } #sortieren .klein { margin-left: auto } #suche-leeren { display: grid; place-items: center; width: 24px; height: 24px; margin-right: -2px; border-radius: 6px } #suche-leeren:hover { background: var(--auswahl); color: var(--tinte) }
+.ergebnis { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable; padding: 20px }
+.karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--karte), 1fr)); gap: 30px 20px }
+.karte { position: relative; display: flex; flex-direction: column; min-width: 0 }
+.karte-bild { display: block; border-radius: 10px; overflow: hidden; margin-bottom: 12px } .karte-bild img { aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s cubic-bezier(.2, 0, 0, 1) } .karte:hover .karte-bild img { transform: scale(1.025) }
+.karte h2 { font-size: 15px; line-height: 1.35; letter-spacing: -.005em } .karte h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px } .karte h2 a:focus-visible { outline: none } .karte h2 a:focus-visible::after { outline: 2px solid var(--marke); outline-offset: 4px } .karte:hover h2 a { color: var(--marke) }
+.karte :is(.karte-knoepfe, .stufe) { z-index: 1 } .karte .stufe { position: relative }
+.karte > p { margin: 3px 0 12px; font-size: 13px; color: var(--leise); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden }
+.karte .karte-notiz { padding: 8px 10px; border-radius: 8px; background: var(--flaeche-2); color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere }
+.karte { container-type: inline-size } @container (max-width: 290px) { .karte .v-lang { display: none } } @container (max-width: 230px) { .karte .karte-fuss { gap: 6px } }
+.karte-fuss { display: flex; align-items: center; gap: 10px; margin-top: auto; font-size: 13px } .karte-fuss .avatar { margin-left: auto }
+.karte-knoepfe { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px }
+.rund { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 99px; background: var(--hebt); color: var(--text); box-shadow: 0 1px 4px rgb(10 50 44 / .25) } .rund:hover { color: var(--marke) }
+.karte .rund { opacity: 0; transition: opacity .12s } .karte:hover .rund, .karte:has(:focus-visible) .rund, .karte .rund[aria-pressed="true"] { opacity: 1 }
+/* Gemerkt allein sitzt am Rand und rückt erst zur Seite, wenn daneben „Vergleichen“ erscheint */
+.karte .rund[data-merken] { transition: opacity .12s, transform .2s cubic-bezier(.2, 0, 0, 1) }
+.karte:not(:hover, :has(:focus-visible)) .rund[data-merken][aria-pressed="true"]:has(+ [aria-pressed="false"]) { transform: translateX(38px) }
+.rund[aria-pressed="true"] { background: var(--marke); color: var(--auf-marke) } .rund[data-merken][aria-pressed="true"] .i { fill: currentColor }
+.stufe { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px 0 6px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--linie-stark); color: var(--tinte); font-size: 13px; font-weight: 500; white-space: nowrap; flex: none } .stufe:hover, .stufe[aria-expanded="true"] { background: var(--auswahl) } .stufe.nur-kugel { padding: 0 6px; box-shadow: none; margin-left: -6px }
+.stufe:focus-visible, .rund:focus-visible { border-radius: 99px }
+.bereich { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 13px } .farbe { width: 9px; height: 9px; flex: none; border-radius: 3px; background: var(--leise) }
+.farbe[data-b=produkt] { background: var(--b-produkt) } .farbe[data-b=fertigung] { background: var(--b-fertigung) } .farbe[data-b=service] { background: var(--b-service) } .farbe[data-b=logistik] { background: var(--b-logistik) } .farbe[data-b=vertrieb] { background: var(--b-vertrieb) }
+.avatar { display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 99px; background: var(--marke-hell); color: var(--tinte); font-size: 10px; font-weight: 600; line-height: 1 }
+.person { display: inline-flex; align-items: center; gap: 8px }
+.spaet { display: inline-flex; align-items: center; gap: 5px; color: var(--glut); font-size: 13px; font-weight: 500; white-space: nowrap } .spaet .i { width: 14px; height: 14px }
+.leer { display: flex; flex-direction: column; align-items: center; max-width: 440px; margin: 12vh auto 0; text-align: center } .leer h2 { margin: 18px 0 4px; font-size: 20px; font-stretch: 108% } .leer .knopf { margin-top: 20px } .leer p .i { vertical-align: -3px } .leer-kugeln { display: flex; gap: 10px }
+
+/* Tabelle */
+.tabelle { width: 100%; border-collapse: collapse; font-size: 13px } .tabelle th { position: sticky; top: -20px; z-index: 2; height: 36px; padding: 0 12px; text-align: left; font-weight: 500; color: var(--leise); background: var(--flaeche); box-shadow: inset 0 -1px var(--linie-stark); white-space: nowrap }
+.tabelle td { height: var(--zeile); padding: 0 12px; border-bottom: 1px solid var(--linie); white-space: nowrap } .tabelle tbody tr:hover { background: var(--flaeche-2) } .tabelle .z { text-align: right; font-variant-numeric: tabular-nums}
+.tabelle :is(th, td):first-child { padding-left: 8px } .t-titel { font-size: 14px; white-space: normal !important; min-width: 190px } .tabelle td a { color: var(--tinte); font-weight: 600; border-radius: 4px } .tabelle tbody tr:hover td a { color: var(--marke) }
+/* Die ganze Zeile ist der Link, Knöpfe liegen darüber */
+.tabelle tbody tr { position: relative } .tabelle td a::after { content: ""; position: absolute; inset: 0 } .tabelle tbody tr:has(a) { cursor: pointer } .tabelle td :is(.stufe, .rund) { position: relative; z-index: 1 }
+.tabelle td a:focus-visible { outline: none } .tabelle td a:focus-visible::after { outline: 2px solid var(--marke); outline-offset: -2px; border-radius: 6px }
+.t-titel small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; margin-bottom: 6px } .t-titel a { display: inline-block } .t-titel:has(small) a { padding-top: 6px }
+.ergebnis { container-type: inline-size } @container (max-width: 1080px) { .p-name { display: none } }
+.schmal { display: none }
+@container (max-width: 960px) { .tabelle .breit, .tabelle .v-lang { display: none } .tabelle .schmal { display: inline } .tabelle :is(th, td) { padding-inline: 8px } .t-titel { min-width: 160px } }
+@container (max-width: 780px) { .tabelle:not(.schlank) :is(th, td) { padding-inline: 6px } .tabelle:not(.schlank) :is(th, td):nth-child(4) { display: none } } @container (max-width: 640px) { .tabelle:not(.schlank) :is(th, td):is(:nth-child(5), :nth-child(6)) { display: none } }
+.t-knoepfe { width: 72px } .t-knoepfe .rund { display: inline-grid; width: 28px; height: 28px; box-shadow: none; background: none } .t-knoepfe .rund:hover { background: var(--auswahl) } .t-knoepfe .rund[aria-pressed="true"] { background: var(--marke) }
+.schlank th { top: 0 } .schlank td { height: 36px }
+
+/* Board */
+.liste-seite[data-ansicht=board] .ergebnis { padding: 12px; scrollbar-gutter: auto; overflow: auto hidden }
+.board { height: 100%; display: grid; grid-template-columns: repeat(5, minmax(134px, 1fr)); gap: 10px }
+.spalte { display: flex; flex-direction: column; min-height: 0; border-radius: 12px; background: var(--flaeche-2); transition: background-color .15s, box-shadow .15s } .spalte.ziel { background: var(--marke-hell); box-shadow: inset 0 0 0 2px var(--marke) }
+.spalte header { display: flex; align-items: center; gap: 9px; padding: 13px 14px 9px } .spalte h2 { font-size: 14px } .spalte header .zahl { margin-left: auto }
+.spalte ul { flex: 1; overflow-y: auto; padding: 2px 8px 12px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin }
+.bk { position: relative; flex: none; padding: 11px 12px 8px; border-radius: 10px; background: var(--hebt); box-shadow: 0 0 0 1px var(--linie), var(--schatten); cursor: grab; touch-action: pan-y } .bk:hover { box-shadow: 0 0 0 1px var(--linie-stark), var(--schatten) }
+.bk > a { display: block; color: var(--tinte); font-weight: 600; line-height: 1.35; border-radius: 4px } .bk > a::after { content: ""; position: absolute; inset: 0; border-radius: 10px } .bk > a:focus-visible { outline: none } .bk > a:focus-visible::after { outline: 2px solid var(--marke); outline-offset: 1px }
+.bk-termin { white-space: pre-wrap } .bk .spaet, .bk-termin { display: block; margin-top: 5px; font-size: 12px; color: var(--leise) } .bk .spaet { display: flex; color: var(--glut) }
+.bk-fuss { display: flex; align-items: center; gap: 4px; margin-top: 8px } .bk-fuss .avatar { margin-left: auto } .bk-fuss .stufe { position: relative; z-index: 1 } .bk-fuss .bereich { color: var(--leise) }
+.bk.gezogen { opacity: .35 } .geist { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; box-shadow: var(--schwebt); list-style: none } .zieht, .zieht * { cursor: grabbing !important; user-select: none }
+.spalte { container-type: inline-size } @container (max-width: 176px) { .bk .lang, .bk .v-lang, .bk .avatar { display: none } .bk { padding-inline: 10px } }
+.spalte-leer { padding: 12px 10px; font-size: 13px; color: var(--leise) }
+
+/* ── Detail ── */
+.detail .ende .knopf { justify-content: flex-start } .detail [data-merken] { min-width: 100px } .detail [data-vergleichen] { min-width: 122px }
+.blaettern { display: inline-flex; align-items: center; gap: 2px; color: var(--leise); font-size: 13px} .blaettern span { min-width: 68px; padding: 0 4px; text-align: center }
+/* Nur der Inhalt rollt, die Eigenschaften bleiben stehen */
+.detail-raster { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 316px; flex: 1; min-height: 0 } .detail-rolle { overflow-y: auto; scrollbar-gutter: stable } .eigenschaften { overflow-y: auto }
+.detail-haupt { width: 100%; max-width: 1100px; margin: 0 auto; padding: 34px 40px 64px; min-width: 0 } .detail h1 { font-size: 32px; line-height: 1.15; font-stretch: 112%; font-weight: 650; letter-spacing: -.022em; text-wrap: balance }
+.vorspann { max-width: 62ch; margin: 10px 0 26px; font-size: 16px; line-height: 1.55 }
+.detail-haupt section { margin-top: 40px } .detail-haupt h2 { margin-bottom: 14px; font-size: 17px; font-stretch: 106% } .detail-haupt h2 .zahl { margin-left: 6px; font-stretch: 100% }
+.galerie { display: grid; grid-template-columns: 2.04fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px } .galerie button { position: relative; overflow: hidden; border-radius: 9px; cursor: zoom-in } .galerie button:first-child { grid-row: 1 / 3; border-radius: 12px } .galerie img { height: 100%; object-fit: cover; aspect-ratio: 16 / 9 }
+.lupe { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--hebt); color: var(--tinte); opacity: 0; transition: opacity .12s } .galerie button:is(:hover, :focus-visible) .lupe { opacity: 1 }
+.verlauf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) } .verlauf li { position: relative; padding-right: 14px; display: flex; flex-direction: column } .verlauf .kugel { position: relative; margin-bottom: 11px }
+.verlauf li:not(:last-child)::before { content: ""; position: absolute; left: 34px; right: 8px; top: 12px; height: 2px; border-radius: 2px; background: var(--s3) } .verlauf li:is(.jetzt, .kommt):not(:last-child)::before { background: repeating-linear-gradient(90deg, var(--linie-stark) 0 5px, transparent 5px 10px) }
+.verlauf time { font-size: 13px} .verlauf p { margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--leise) } .verlauf .kommt :is(b, time) { color: var(--leise); font-weight: 500 } .verlauf .kommt .kugel { opacity: .5 }
+.verlauf .spanne { position: absolute; top: 3px; left: 50%; transform: translateX(-28%); padding: 0 6px; font-size: 12px; line-height: 20px; color: var(--leise); background: var(--flaeche); white-space: nowrap } .verlauf .jetzt .spanne { left: 32px; transform: none; padding: 0 6px 0 4px } .verlauf .jetzt b { color: var(--marke) }
+.worum p { max-width: 68ch; font-size: 15px; line-height: 1.65; margin-bottom: 12px } .worum .ziel { margin-top: 18px; padding: 14px 18px; border-radius: 10px; background: var(--marke-hell); color: var(--tinte) } .ziel b { display: block; font-size: 13px; color: var(--marke) }
+.meilensteine li + li { border-top: 1px solid var(--linie) } .meilensteine label { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 8px; margin: 0 -8px; border-radius: 7px; cursor: pointer } .meilensteine label:hover { background: var(--flaeche-2) }
+.meilensteine .kasten { width: 18px; height: 18px; border-radius: 99px } .m-text { flex: 1; color: var(--tinte) } .meilensteine time { font-size: 13px; color: var(--leise)} .meilensteine :checked ~ .m-text { color: var(--leise); text-decoration: line-through; text-decoration-color: var(--linie-stark) } .zu-spaet { color: var(--glut) !important }
+.minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px } .mini a { display: block; border-radius: 9px } .mini img { border-radius: 9px; margin-bottom: 9px } .mini b { display: block; line-height: 1.35 } .mini a:hover b { color: var(--marke) } .mini-fuss { display: flex; align-items: center; gap: 7px; margin: 5px 0 2px; font-size: 13px }
+.eigenschaften { padding: 34px 24px 40px; border-left: 1px solid var(--linie) }
+.tafel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--linie) } .tafel > div { flex: 1 0 calc(100% - 68px); padding-left: 6px; margin-bottom: 8px } .tafel b { display: block; font-size: 20px; font-stretch: 110%; line-height: 1.2 } .tafel div span { font-size: 13px; color: var(--leise) } .tafel .knopf { flex: 1; min-width: max-content } .tafel .knopf.haupt { flex: 1.35 } .tafel .spaet { flex-basis: 100%; margin-top: 4px }
+.eigenschaften dl { padding: 8px 0 } .eigenschaften dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 9px 0 } dt { font-size: 13px; line-height: 21px; color: var(--leise) } .eigenschaften dd { color: var(--tinte)} .eigenschaften dd small { display: block; line-height: 1.4; margin-top: 2px } .eigenschaften .person { align-items: flex-start }
+.meter { display: block; height: 6px; margin: 7px 0 5px; border-radius: 9px; background: var(--marke-hell); overflow: hidden } .meter i { display: block; height: 100%; border-radius: 9px; background: var(--marke) } .meter.ueber i { background: var(--glut) }
+.notiz { display: block; padding-top: 16px; border-top: 1px solid var(--linie) } .notiz > span { display: block; margin-bottom: 7px; font-size: 13px; color: var(--leise) } textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--linie-stark); border-radius: 9px; background: var(--flaeche-2); resize: vertical; line-height: 1.5; color: var(--tinte) } textarea:focus { outline: none; border-color: var(--marke); background: var(--flaeche) } .notiz small { display: block; min-height: 18px }
+#leuchtkasten { width: 100vw; height: 100vh; max-width: none; max-height: none; border: 0; padding: 64px 96px 72px; background: rgb(5 22 19 / .93); color: #e5f2ee } #leuchtkasten[open] { display: grid; place-items: center } #leuchtkasten::backdrop { background: none }
+#leuchtkasten img { max-width: 100%; max-height: calc(100vh - 150px); width: auto; border-radius: 12px; min-width: min(100%, 60vw); object-fit: contain } #leuchtkasten p { position: absolute; bottom: 24px; display: flex; gap: 18px } #lk-zahl { color: #9dbab3}
+#leuchtkasten button { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 99px; background: rgb(255 255 255 / .12); color: #fff } #leuchtkasten button:hover { background: rgb(255 255 255 / .24) } #leuchtkasten button:focus-visible { outline-color: #fff; border-radius: 99px } #leuchtkasten .i { width: 20px; height: 20px } .lk-zu { top: 18px; right: 22px } .lk-vor { left: 26px; top: calc(50% - 22px) } .lk-nach { right: 26px; top: calc(50% - 22px) }
+
+/* ── Zeitplan ── */
+.zp { flex: 1; min-height: 0; overflow: auto; position: relative } .zp:focus-visible { outline-offset: -3px }
+.zp-innen { position: relative; min-height: 100%; padding-bottom: 24px }
+.zp-kopf { position: sticky; top: 0; z-index: 4; display: flex; height: 54px; background: var(--flaeche); border-bottom: 1px solid var(--linie-stark) }
+.zp-ecke { position: sticky; left: 0; z-index: 2; width: 292px; flex: none; padding: 27px 20px 0; font-size: 13px; color: var(--leise); background: var(--flaeche); border-right: 1px solid var(--linie) }
+.zp-skala { position: relative; flex: none; font-size: 12px; color: var(--leise) } .zp-skala b { position: absolute; top: 7px; padding-left: 7px; font-size: 13px } .zp-skala > span { position: absolute; top: 30px; padding-left: 7px }
+.zp-skala em { position: absolute; bottom: 5px; transform: translateX(calc(-100% + 1px)); padding: 2px 8px; border-radius: 99px 99px 0 99px; background: var(--glut); color: var(--flaeche); font-style: normal; font-weight: 600; z-index: 1 }
+.zp-gitter { position: absolute; top: 54px; bottom: 0; left: 292px; pointer-events: none } .zp-gitter i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--linie) } .zp-gitter .jahr { background: var(--linie-stark) } .zp-gitter .heute { width: 2px; margin-left: -1px; background: var(--glut); z-index: 3 }
+.zp-gruppe { height: 40px; font-size: 13px } .zp-gruppe .farbe { margin-bottom: 5px } .zp-gruppe > span { position: sticky; left: 0; z-index: 3; display: flex; align-items: flex-end; gap: 8px; width: 292px; height: 40px; padding: 0 20px 7px; background: var(--flaeche); border-right: 1px solid var(--linie) }
+.zp-zeile { display: flex; height: calc(var(--zeile) - 6px) } .zp-zeile:focus-visible { outline-offset: -2px } .zp-name { position: sticky; left: 0; z-index: 3; display: flex; align-items: center; gap: 10px; width: 292px; flex: none; padding: 0 12px 0 20px; background: var(--flaeche); border-right: 1px solid var(--linie); color: var(--tinte); font-weight: 500 } .zp-name > span:not(.zp-warn) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .zp-warn { margin-left: auto; display: flex; color: var(--glut) }
+.zp-zeile:hover .zp-name { background: var(--flaeche-2) } .zp-zeile:hover .zp-bahn { background: var(--hover) } .zp-bahn { position: relative; flex: none }
+.zp-seg { position: absolute; top: 50%; height: 24px; margin-top: -12px; border-radius: 5px; background: var(--b); --b: var(--s2); display: flex; align-items: center; padding-left: 4px; overflow: hidden } .s0 { --b: var(--s0) } .s1 { --b: var(--s1) } .s2 { --b: var(--s2) } .s3 { --b: var(--s3) } .s4 { --b: var(--s4) }
+/* Farbe = Bereich, Helligkeit = Phase */
+:is(.zp-zeile, .tipp b)[data-b=produkt] { --bf: var(--b-produkt) } :is(.zp-zeile, .tipp b)[data-b=fertigung] { --bf: var(--b-fertigung) } :is(.zp-zeile, .tipp b)[data-b=service] { --bf: var(--b-service) } :is(.zp-zeile, .tipp b)[data-b=logistik] { --bf: var(--b-logistik) } :is(.zp-zeile, .tipp b)[data-b=vertrieb] { --bf: var(--b-vertrieb) }
+:is(.zp-name, .tipp b[data-b]) .kugel[data-s] { --k: var(--bf) }
+.zp-seg.s0 { --b: color-mix(in srgb, var(--bf) 46%, var(--flaeche)) } .zp-seg.s1 { --b: color-mix(in srgb, var(--bf) 64%, var(--flaeche)) } .zp-seg.s2 { --b: color-mix(in srgb, var(--bf) 82%, var(--flaeche)) } .zp-seg.s3 { --b: var(--bf) } .zp-seg.s4 { --b: color-mix(in srgb, var(--bf) 78%, var(--tinte)) }
+.zp-seg.plan { --b: var(--bf) }
+.zp-legende { display: flex; gap: 14px; font-size: 13px } .zp-legende li { display: flex; align-items: center; gap: 6px }
+.zp-seg .kugel { --k: var(--flaeche) !important; width: 15px; height: 15px } .zp-seg.plan { background: color-mix(in srgb, var(--b) 17%, var(--flaeche)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b) 48%, var(--flaeche)) } .zp-seg.plan .kugel { --k: var(--b) !important } .zp-seg.offen { border-radius: 5px 0 0 5px; mask: linear-gradient(90deg, #000 calc(100% - 90px), transparent) }
+.zp-ms { position: absolute; top: calc(50% + 11px); width: 9px; height: 9px; margin: -4px 0 0 -5px; rotate: 45deg; border-radius: 2px; background: var(--flaeche); box-shadow: 0 0 0 2px var(--tinte); z-index: 2 } .zp-ms.fertig { background: var(--tinte); box-shadow: 0 0 0 2px var(--flaeche) } .zp-ms.offen-spaet { box-shadow: 0 0 0 2px var(--glut) }
+
+/* ── Auswertung ── */
+.a-innen { flex: 1; overflow-y: auto; scrollbar-gutter: stable; padding: 0 40px 56px } .auswertung .kopf { gap: 18px }
+.diagramm { max-width: 1240px; margin: 0 auto; padding: 34px 0 30px } .diagramm + .diagramm { border-top: 1px solid var(--linie) }
+.diagramm > header { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: baseline; margin-bottom: 20px } .diagramm h2 { font-size: 20px; font-stretch: 108%; letter-spacing: -.012em } .diagramm header p { grid-column: 1; max-width: 78ch; font-size: 13px; color: var(--leise) }
+.d-bild svg { display: block; overflow: visible } .d-bild .kugel { display: inline-block } .als-tabelle :is(.d-bild, .d-seite) { display: none }
+#bestand { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 36px } #bestand > header, #bestand > .d-werte { grid-column: 1 / -1 }
+.d-bild text { font-family: var(--schrift); font-size: 12px; fill: var(--leise)} .d-bild .reihe { font-size: 14px; font-weight: 600; fill: var(--tinte) } .d-bild .stark { fill: var(--text); font-weight: 600 } .d-bild .name { font-size: 13px; font-weight: 500; fill: var(--tinte); paint-order: stroke; stroke: var(--flaeche); stroke-width: 4px }
+.gitter { stroke: var(--linie) } .achslinie { stroke: var(--linie-stark) } .referenz { stroke: var(--leise); stroke-width: 1.5; stroke-dasharray: 6 4 } .treff { fill: transparent }
+.punkt circle:not(.treff) { fill: var(--s2); stroke: var(--flaeche); stroke-width: 2 } .punkt.lang circle:not(.treff) { fill: var(--glut) } .punkt:is(:hover, :focus-visible) circle:not(.treff) { r: 8px } .d-bild a:focus-visible { outline: none } .d-bild a:focus-visible .treff { stroke: var(--marke); stroke-width: 2 }
+.hof { fill: var(--flaeche) } .kpunkt:is(:hover, :focus-visible) .hof { fill: var(--marke-hell) }
+.saeule { cursor: pointer; outline: none } .saeule rect:not(.feld) { fill: var(--b) } .saeule.plan rect:not(.feld) { fill: color-mix(in srgb, var(--b) 24%, var(--flaeche)); stroke: color-mix(in srgb, var(--b) 62%, var(--flaeche)) } .feld { fill: transparent } .saeule:hover .feld { fill: var(--hover) } .saeule[aria-pressed="true"] .feld { fill: var(--auswahl) } .saeule:focus-visible .feld { stroke: var(--marke); stroke-width: 2 }
+.heutelinie { stroke: var(--glut); stroke-width: 2 } .d-bild .heutetext { fill: var(--glut); font-weight: 600 }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 13px } .legende span { display: inline-flex; align-items: center; gap: 7px } .lp { width: 11px; height: 11px; border-radius: 9px; background: var(--s2) } .lp.lang { background: var(--glut) } .lq { width: 12px; height: 12px; border-radius: 3px; background: var(--b) }
+.d-seite h3 { font-size: 14px; margin-bottom: 10px } .d-seite > div { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 2px 9px; padding: 9px 0; border-top: 1px solid var(--linie) } .d-seite b { font-size: 13px } .d-seite div p { grid-column: 2 / -1; font-size: 13px; line-height: 1.45 } .d-seite a:hover { color: var(--marke); text-decoration: underline; text-underline-offset: 2px }
+
+/* ── Vergleich ── */
+.vergleich { flex: 1; overflow: auto; scrollbar-gutter: stable; padding: 24px 28px 48px } .v-tabelle { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; min-width: 860px }
+.v-tabelle thead td:first-child { width: 150px } .v-tabelle thead th { position: relative; padding: 0 16px 14px 0; text-align: left; vertical-align: top } .v-tabelle thead a { display: block; border-radius: 9px } .v-tabelle thead img { border-radius: 10px; margin-bottom: 11px } .v-tabelle thead a span { color: var(--tinte); font-size: 16px; line-height: 1.3 } .v-tabelle thead a:hover span { color: var(--marke) } .v-tabelle thead .symbolknopf { position: absolute; top: 8px; right: 24px; width: 30px; height: 30px; background: var(--hebt); border-radius: 99px; box-shadow: 0 1px 4px rgb(10 50 44 / .25) }
+.v-tabelle tbody :is(th, td) { padding: 12px 16px 12px 0; border-top: 1px solid var(--linie); text-align: left; vertical-align: top; font-size: 14px; line-height: 1.45} .v-tabelle tbody th { font-size: 13px; font-weight: 400; color: var(--leise) } .v-tabelle tbody td { color: var(--tinte) } .v-tabelle .gleich td { color: var(--leise) }
+.v-plus { vertical-align: top; padding: 0 16px 14px 0 } .v-plus button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; aspect-ratio: 16 / 9; padding: 8px; border: 1.5px dashed var(--linie-stark); border-radius: 12px; font-size: 13px; font-weight: 500; color: var(--text) } .v-plus button:hover { border-color: var(--marke); color: var(--marke); background: var(--flaeche-2) } .v-plus .i { width: 20px; height: 20px }
+
+/* ── Einstellungen ── */
+.einstellungen { flex: 1; overflow-y: auto; scrollbar-gutter: stable; padding: 12px 40px 56px } .einstellungen section { max-width: 760px; margin: 0 auto; padding: 26px 0; } .einstellungen section + section { border-top: 1px solid var(--linie) } .einstellungen h2 { margin-bottom: 14px; font-size: 17px; font-stretch: 106% }
+.wahlzeile { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 9px 0 } .wahlzeile p, .stufen-legende p { font-size: 13px; color: var(--leise); max-width: 56ch }
+.stufen-legende { display: grid; gap: 14px } .stufen-legende li { display: flex; gap: 14px; align-items: center }
+
+/* ── Schwebendes: Menü, Palette, Meldung, Hinweis ── */
+.menue { position: fixed; margin: 0; inset: auto; min-width: 212px; padding: 5px; border: 0; border-radius: 12px; background: var(--hebt); color: var(--text); box-shadow: var(--schwebt); font-size: 13px } .menue p { padding: 6px 10px 5px; font-size: 12px; color: var(--leise) }
+.menue button { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 10px; border-radius: 8px; color: var(--tinte); font-weight: 500 } .menue button:is(:hover, :focus) { background: var(--auswahl); outline: none } .menue .ende { margin-left: auto; color: var(--marke) }
+#palette { width: 620px; max-width: calc(100vw - 48px); margin: 13vh auto auto; padding: 0; border: 0; border-radius: 16px; background: var(--hebt); color: var(--text); box-shadow: var(--schwebt); overflow: hidden } #palette::backdrop, dialog::backdrop { background: rgb(5 30 26 / .32) }
+.p-feld { display: flex; align-items: center; gap: 12px; padding: 0 10px 0 18px; height: 56px; border-bottom: 1px solid var(--linie); color: var(--leise) } .p-feld input { flex: 1; height: 100%; border: 0; outline: 0; background: none; font-size: 16px; color: var(--tinte) }
+#p-liste { max-height: min(400px, 56vh); overflow-y: auto; padding: 6px 8px 10px; scroll-padding: 34px 8px } #p-liste p { padding: 10px 10px 5px; font-size: 12px; color: var(--leise) } #p-liste [role=option] { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 10px; border-radius: 9px; color: var(--tinte); cursor: pointer } #p-liste [aria-selected=true] { background: var(--auswahl) } #p-liste small { margin-left: auto } .p-leer { padding: 4px 18px 26px; color: var(--leise) } #p-liste:empty { padding: 8px }
+#meldungen { position: fixed; bottom: 26px; left: calc(var(--leiste) + (100vw - var(--leiste)) / 2); transform: translateX(-50%); z-index: 40 }
+.meldung { display: flex; align-items: center; gap: 12px; max-width: 620px; min-height: 48px; padding: 8px 10px 8px 16px; border-radius: 14px; background: #0c3a33; color: #eef8f5; box-shadow: 0 12px 32px rgb(5 30 26 / .32); font-weight: 500; animation: auf .22s cubic-bezier(.2, 0, 0, 1) } .meldung .kugel { --k: #a5e0d3 !important; margin-left: -4px } .meldung button { height: 32px; padding: 0 12px; border-radius: 9px; background: rgb(255 255 255 / .13); font-weight: 600; white-space: nowrap; flex: none } .meldung button:hover { background: rgb(255 255 255 / .22) } .meldung button:focus-visible { outline-color: #fff }
+:root[data-thema="dunkel"] .meldung { box-shadow: var(--schwebt) } @keyframes auf { from { opacity: 0; transform: translateY(8px) } }
+.tipp { position: fixed; z-index: 45; pointer-events: none; display: flex; flex-direction: column; gap: 2px; max-width: 300px; padding: 9px 12px; border-radius: 10px; background: var(--hebt); box-shadow: var(--schwebt); font-size: 13px} .tipp b { display: flex; align-items: center; gap: 7px } .t-zeile { display: grid; grid-template-columns: 16px 18px auto; gap: 7px; align-items: center } .t-zeile strong { text-align: right }
+
+@media (max-width: 1320px) { #ansicht button { font-size: 0; gap: 0; padding: 0 9px } #anzahl { min-width: 54px } .verlauf li:is(.war, .jetzt) .spanne { position: static; transform: none; padding: 0; background: none; line-height: 1.4 }
+  .zp-legende { gap: 10px } :root { --leiste: 204px } .liste-seite { grid-template-columns: 212px minmax(0, 1fr) } .detail-haupt { padding-inline: 28px } .detail-raster { grid-template-columns: minmax(0, 1fr) 290px } #bestand { grid-template-columns: minmax(0, 1fr) 260px } }
+@media (max-width: 1140px) { .zp-legende { display: none } #sortieren { min-width: 0 } #sortieren > span { display: none } .detail-raster { grid-template-columns: minmax(0, 1fr) 256px } .eigenschaften { padding-inline: 16px } .eigenschaften dl > div { grid-template-columns: 1fr; gap: 1px } .detail-haupt h1 { font-size: 26px } #bestand { grid-template-columns: minmax(0, 1fr) } .d-seite { margin-top: 26px } .auswertung .segmente button { padding: 0 7px } }
+/* ── Seitenwechsel: Leiste steht still, nur die Fläche blendet kurz über ── */
+@view-transition { navigation: auto }
+/* Die Leiste bekommt keinen eigenen Namen: Chrome malt sie sonst mit GPU doppelt. Im Grundbild steht sie ebenso still. */
+main { view-transition-name: flaeche }
+::view-transition-group(*) { animation-duration: .14s }
+::view-transition-old(root) { display: none } ::view-transition-new(root) { animation: none }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none }
+  *, ::before, ::after { transition: none !important; animation: none !important } }

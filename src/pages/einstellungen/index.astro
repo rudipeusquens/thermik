@@ -1,0 +1,26 @@
+---
+import Rahmen from '../../layouts/Rahmen.astro'
+import Ic from '../../components/Ic.astro'
+import { STUFEN } from '../../data/stammdaten'
+import { kugel } from '../../lib/vorlagen'
+---
+<Rahmen titel="Einstellungen" seite="einstellungen">
+  <header class="kopf"><h1>Einstellungen</h1></header>
+  <div class="einstellungen">
+    <section><h2>Darstellung</h2>
+      <div class="wahlzeile"><div><b>Farben</b><p>„System“ folgt der Einstellung deines Geräts.</p></div><div class="segmente" data-einstellung="thema" role="group" aria-label="Farben">{[['system', 'System'], ['hell', 'Hell'], ['dunkel', 'Dunkel']].map(([w, n]) => <button data-wert={w} aria-pressed="false"><Ic n={w} />{n}</button>)}</div></div>
+      <div class="wahlzeile"><div><b>Dichte</b><p>„Kompakt“ zeigt mehr Projekte auf einmal.</p></div><div class="segmente" data-einstellung="dichte" role="group" aria-label="Dichte"><button data-wert="normal" aria-pressed="false">Normal</button><button data-wert="kompakt" aria-pressed="false">Kompakt</button></div></div>
+    </section>
+    <section><h2>Die fünf Phasen</h2><ul class="stufen-legende">{STUFEN.map((s, i) => <li><Fragment set:html={kugel(i, 'gross')} /><div><b>{s.name}</b><p>{s.was}</p></div></li>)}</ul></section>
+    <section><h2>Deine Änderungen</h2><div class="wahlzeile"><div><b>Änderungen zurücksetzen</b><p>Phasen, Meilensteine, Notizen, Merkliste und Vergleich liegen nur in diesem Browser.</p></div><button class="knopf" id="reset"><Ic n="neu" />Zurücksetzen</button></div></section>
+  </div>
+  <script>
+    import '../../lib/app'
+    import { $, $$, melde } from '../../lib/ui'
+    import * as z from '../../lib/zustand'
+    const zeige = () => { const e = z.einstellungen() as Record<string, string>; for (const g of $$('[data-einstellung]')) for (const b of $$('button', g)) b.setAttribute('aria-pressed', String(b.dataset.wert === e[g.dataset.einstellung!])) }
+    for (const g of $$('[data-einstellung]')) g.addEventListener('click', (e) => { const w = (e.target as Element).closest<HTMLElement>('[data-wert]'); if (w) z.stelleEin(g.dataset.einstellung as 'thema', w.dataset.wert!) })
+    $('#reset').addEventListener('click', () => { const zurueck = z.allesZuruecksetzen(); melde('Änderungen zurückgesetzt.', { knopf: 'Rückgängig', tun: zurueck }) })
+    z.beiWechsel(zeige); zeige()
+  </script>
+</Rahmen>

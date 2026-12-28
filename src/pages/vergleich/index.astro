@@ -1,0 +1,9 @@
+---
+import Rahmen from '../../layouts/Rahmen.astro'
+import Ic from '../../components/Ic.astro'
+---
+<Rahmen titel="Vergleich" seite="vergleich">
+  <header class="kopf"><h1>Vergleich</h1><span class="ende" id="v-knoepfe" hidden><label class="schalter"><input type="checkbox" id="nur-unterschiede" /><span class="kasten"><Ic n="haken" /></span>Nur Unterschiede</label><button class="knopf" id="v-link"><Ic n="link" />Link kopieren</button><button class="knopf" id="v-leeren"><Ic n="loeschen" />Leeren</button></span></header>
+  <div class="vergleich" id="v-inhalt"></div>
+  <script>import '../../lib/vergleich'</script>
+</Rahmen>

@@ -1,0 +1,16 @@
+---
+import Rahmen from '../../layouts/Rahmen.astro'
+import { BEREICHE } from '../../data/stammdaten'
+---
+<Rahmen titel="Auswertung" seite="auswertung">
+  <section class="auswertung">
+    <header class="kopf"><h1>Auswertung</h1><div class="segmente" id="a-bereich" role="group" aria-label="Bereich"><button data-wert="" aria-pressed="true">Alle Bereiche</button>{BEREICHE.map((b) => <button data-wert={b.id} aria-pressed="false">{b.name}</button>)}</div></header>
+    <div class="a-innen">
+      {[['stau', 'Jeder Punkt ist ein Projekt. Weiter rechts heißt: schon länger in dieser Phase. Die gestrichelte Linie zeigt, wie lange die Phase üblicherweise dauert (Median der Projekte, die sie hinter sich haben). Rot ist, was rechts davon liegt.'],
+        ['nutzen', 'Beide Achsen verdoppeln sich von Linie zu Linie. Je weiter oben links ein Projekt liegt, desto schneller hat es sein Budget verdient.'],
+        ['bestand', 'Projekte je Phase am Ende jedes Quartals. Ab heute gilt der Plan. Eine Säule auswählen, um die Namen zu sehen.']].map(([id, t]) =>
+        <section class="diagramm" id={id} aria-labelledby={`${id}-t`}><header><h2 id={`${id}-t`}></h2><button class="textknopf" data-tabelle={id} aria-expanded="false" aria-controls={`${id}-w`}>Als Tabelle</button><p>{t}</p></header><div class="d-bild"></div>{id === 'bestand' && <div class="d-seite" id="bestand-liste" aria-live="polite"></div>}<div class="d-werte" id={`${id}-w`} hidden></div></section>)}
+    </div>
+  </section>
+  <script>import '../../lib/auswertung'</script>
+</Rahmen>
