@@ -9,7 +9,9 @@ Dieses Repo ist öffentlich. Hinein gehören Code und Dokumentation, sonst nicht
 - gitleaks in der Historie Zugangsdaten findet,
 - eine Datei nicht auf der Liste der erlaubten Dateien steht (`ERLAUBT` in `tools/freigabe-pruefen.mjs`),
 - Pfade von einem Rechner, E-Mail-Adressen, interne Netzadressen oder Bild-Metadaten auftauchen,
-- ein Commit nicht den Regeln unten folgt.
+- ein Commit nicht den Regeln unten folgt oder eine private E-Mail-Adresse trägt.
+
+Geprüft wird jeder neue Commit einzeln. Was in einem Commit steht und im nächsten gelöscht wird, bliebe sonst in der Historie öffentlich.
 
 Von Hand: `npm run freigabe`.
 
