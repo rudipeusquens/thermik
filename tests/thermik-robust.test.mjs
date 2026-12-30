@@ -38,7 +38,7 @@ test('Krumme Adressen und lange Eingaben', async () => {
 })
 
 test('Auswertung: Rot ist genau, was rechts der Linie liegt; Überschrift und Tabelle passen dazu', async () => {
-  const p = await t.open('auswertung/')
+  const p = await t.open('auswertung/', { tag: '2026-12-28' })
   for (const b of [1280, 1920]) {
     await p.setViewport({ width: b, height: 900 }); await pause(150)
     const falsch = await p.evaluate(() => { const l = [...document.querySelectorAll('#stau .referenz')].map((e) => ({ x: +e.getAttribute('x1'), y: +e.getAttribute('y1') })); return [...document.querySelectorAll('.punkt')].filter((a) => { const c = a.querySelector('circle:not(.treff)'), r = l[Math.floor((+c.getAttribute('cy') - 4) / 62)]; return a.classList.contains('lang') !== +c.getAttribute('cx') > r.x + 1e-6 }).map((a) => a.ariaLabel) })

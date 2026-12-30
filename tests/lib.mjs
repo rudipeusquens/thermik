@@ -34,8 +34,8 @@ export function setup(app) {
   let server
   before(async () => { const s = await serve(); server = s.server; ctx.url = `${s.url}/`; ctx.browser = await launch() })
   after(async () => { await ctx.browser?.close(); server?.close(); server?.closeAllConnections?.() })
-  /** Neue Seite in eigenem Kontext (leerer localStorage). page.problems muss am Ende leer sein: ctx.clean(page) */
-  ctx.open = async (pfad = '', { width = 1440, height = 900, scheme = 'light', reduced = false } = {}) => {
+  /** Neue Seite in eigenem Kontext (leerer localStorage). tag stellt das Datum, nötig bei festen Zahlen: Die Termine wandern nur wochenweise mit. page.problems muss am Ende leer sein: ctx.clean(page) */
+  ctx.open = async (pfad = '', { width = 1440, height = 900, scheme = 'light', reduced = false, tag } = {}) => {
     const context = await ctx.browser.createBrowserContext()
     const page = await context.newPage()
     page.problems = []
@@ -46,6 +46,7 @@ export function setup(app) {
     for (const n of ['goto', 'reload', 'goBack']) { const f = page[n].bind(page); page[n] = async (...a) => { const r = await f(...a); await ruhig(page); return r } }
     await page.setViewport({ width, height })
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }, { name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }])
+    if (tag) await page.evaluateOnNewDocument((d) => { const E = Date, f = E.parse(d); window.Date = class extends E { constructor(...a) { super(...(a.length ? a : [f])) } static now() { return f } } }, `${tag}T10:00:00`)
     await page.goto(ctx.url + pfad, { waitUntil: 'load' })
     return page
   }
