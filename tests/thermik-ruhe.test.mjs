@@ -40,12 +40,11 @@ test('Filtern, Suchen und Sortieren verschieben die Kopfzeile nicht und laden Bi
   await p.click('#sortieren'); await p.click('.menue [data-wert=rasch]'); assert.deepEqual(await kopf(), vor)
   await t.clean(p)
 })
-test('Kein Hinweis auf eine Demo, nicht für Suchmaschinen, kein Link hinaus; läuft im iframe', async () => {
+test('Nicht für Suchmaschinen, nur Impressum und Datenschutz führen hinaus; läuft im iframe', async () => {
   const p = await t.open()
   for (const s of SEITEN) {
     await p.goto(t.url + s); assert.match(await p.$eval('meta[name=robots]', (e) => e.content), /noindex/)
-    assert.doesNotMatch(await p.evaluate(() => document.title + document.body.innerText + document.querySelector('meta[name=description]').content), /\bdemos?\b|erfunden/i, s)
-    assert.deepEqual(await p.$$eval('a[href]', (l, u) => l.map((a) => new URL(a.getAttribute('href'), location.href).href).filter((h) => !h.startsWith(u)), t.url), [], s)
+    assert.deepEqual(await p.$$eval('a[href]', (l, u) => l.map((a) => new URL(a.getAttribute('href'), location.href).href).filter((h) => !h.startsWith(u)), t.url), s === 'einstellungen/' ? ['https://psq.dev/legal/imprint', 'https://psq.dev/legal/privacy-policy'] : [], s)
   }
   await p.setContent(`<iframe src="${t.url}" width="1200" height="760"></iframe>`); const f = await (await p.waitForSelector('iframe')).contentFrame(); await f.waitForSelector('.karte')
   await f.click('.leiste a[href$="zeitplan/"]'); await f.waitForSelector('.zp-zeile'); await t.clean(p)

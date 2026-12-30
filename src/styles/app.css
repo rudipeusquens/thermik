@@ -1,6 +1,7 @@
 /* Thermik – Gestaltung
    Farben: Patina (Marke), Nebel (Grund), Papier (Fläche), Tanne (Text), Glut (heute und Verzug).
    Schrift: Mona Sans, eine Familie; Überschriften nutzen die Breitenachse. Größen 12 / 13 / 14 / 16 / 20 / 30. */
+@font-face { font-family: "Mona Sans"; src: url(../schrift/MonaSans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
 :root {
   color-scheme: light;
   --grund: #e3eeea; --flaeche: #ffffff; --flaeche-2: #f3f8f6; --hebt: #ffffff;
@@ -13,7 +14,7 @@
   --schatten: 0 1px 2px rgb(10 74 66 / .07); --schwebt: 0 12px 32px rgb(10 50 44 / .18), 0 0 0 1px rgb(10 74 66 / .09);
   --b-produkt: #1d8272; --b-fertigung: #d59a2b; --b-service: #3a78b5; --b-logistik: #c9603f; --b-vertrieb: #7f5ba6;
   --kopf: 56px; --leiste: 224px; --karte: 268px; --zeile: 48px;
-  --schrift: "Mona Sans Variable", "Mona Sans", system-ui, sans-serif;
+  --schrift: "Mona Sans", system-ui, sans-serif;
 }
 /* Dunkelwerte an einer Stelle; das Skript im Kopf setzt data-thema, „System“ regelt die zweite Regel */
 :root[data-thema="dunkel"] {
@@ -283,3 +284,4 @@ main { view-transition-name: flaeche }
 ::view-transition-old(root) { display: none } ::view-transition-new(root) { animation: none }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none }
   *, ::before, ::after { transition: none !important; animation: none !important } }
+.einstellungen .rechtliches { display: flex; gap: 24px; font-size: 13px } .rechtliches a { color: var(--leise) } .rechtliches a:hover { color: var(--tinte) }

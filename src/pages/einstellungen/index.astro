@@ -13,6 +13,7 @@ import { kugel } from '../../lib/vorlagen'
     </section>
     <section><h2>Die fünf Phasen</h2><ul class="stufen-legende">{STUFEN.map((s, i) => <li><Fragment set:html={kugel(i, 'gross')} /><div><b>{s.name}</b><p>{s.was}</p></div></li>)}</ul></section>
     <section><h2>Deine Änderungen</h2><div class="wahlzeile"><div><b>Änderungen zurücksetzen</b><p>Phasen, Meilensteine, Notizen, Merkliste und Vergleich liegen nur in diesem Browser.</p></div><button class="knopf" id="reset"><Ic n="neu" />Zurücksetzen</button></div></section>
+    <section class="rechtliches"><a href="https://psq.dev/legal/imprint" target="_blank" rel="noopener">Impressum</a><a href="https://psq.dev/legal/privacy-policy" target="_blank" rel="noopener">Datenschutz</a><a href={`${import.meta.env.BASE_URL}lizenzen.txt`} target="_blank">Lizenzen</a></section>
   </div>
   <script>
     import '../../lib/app'

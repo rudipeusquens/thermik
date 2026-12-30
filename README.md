@@ -42,3 +42,7 @@ Je Projekt gibt es drei Bilder im Format 16:9 (am besten 1200 × 675 oder größ
 1. Datei nach `public/fotos/` legen, z. B. `public/fotos/fernwartung-1.webp` (`<id>-<1 bis 3>`; 1 ist das Titelbild).
 2. In `src/data/bilder.ts` bei `FOTOS` eintragen: `'fernwartung-1': 'fernwartung-1.webp'`.
 3. Bildunterschrift bei Bedarf in `src/data/projekte.ts` unter `bilder` anpassen und neu bauen.
+
+## Lizenzen
+
+Schriften, Symbole und Programmteile anderer Urheber stehen mit ihren Lizenztexten in [`public/lizenzen.txt`](public/lizenzen.txt), auf der Seite unter `/lizenzen.txt`. Wer etwas Fremdes hinzufügt oder austauscht, ergänzt es dort.
