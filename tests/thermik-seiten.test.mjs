@@ -22,7 +22,7 @@ test('Zeitplan: Heute sichtbar, Zoom, Gruppen und Meilensteine in der Adresse, Z
 })
 
 test('Auswertung: Bereich filtert alles, Quartal wählen, Tabellen, Punkt öffnet Projekt, reagiert auf Stufen', async () => {
-  const p = await t.open('auswertung/')
+  const p = await t.open('auswertung/', { tag: '2026-12-28' })
   assert.equal((await p.$$('.punkt')).length, 20); assert.equal((await p.$$('.kpunkt')).length, 24)
   assert.match(await text(p, '#stau-t'), /^6 Projekte/)
   await p.$eval('[data-q="7"]', (e) => e.focus()); await p.keyboard.press('ArrowRight'); assert.match(await text(p, '#bestand-liste h3'), /Q1 2027, geplant/)
@@ -55,8 +55,8 @@ test('Vergleich: sammeln, höchstens vier, Unterschiede, teilen, leeren', async 
 test('Merkliste: merken, Notiz, kopieren, leeren mit Rückgängig', async () => {
   const p = await t.open('projekte/geraetepass/'); await p.evaluate(() => localStorage.setItem('thermik:merkliste', '[]')); await p.reload()
   await p.browserContext().overridePermissions(new URL(p.url()).origin, ['clipboard-read', 'clipboard-write'])
-  await p.click('[data-merken]'); assert.equal(await text(p, '[data-merken]'), 'Gemerkt'); await p.type('#notiz', 'Datenschutz fragen'); await pause(500)
-  await navi(p, () => p.click('.leiste a[href$="merkliste/"]')); assert.match(await text(p, '.karte'), /Datenschutz fragen/)
+  await p.click('[data-merken]'); assert.equal(await text(p, '[data-merken]'), 'Gemerkt'); await p.type('#notiz', 'Datenschutz fragen, 5 $& mehr'); await pause(500)
+  await navi(p, () => p.click('.leiste a[href$="merkliste/"]')); assert.match(await text(p, '.karte'), /Datenschutz fragen, 5 \$& mehr/)
   await p.click('#m-kopieren'); await p.waitForSelector('.meldung'); assert.match(await p.evaluate(() => navigator.clipboard.readText()), /Digitaler Gerätepass \(Konzept, Lena Hartwig\)[\s\S]*http/)
   await p.click('#m-leeren'); assert.match(await text(p, '.leer'), /Noch nichts gemerkt/); await t.shot(p, 'merkliste-leer')
   await p.click('.meldung button'); assert.equal((await p.$$('.karte')).length, 1)
