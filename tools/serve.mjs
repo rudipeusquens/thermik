@@ -16,7 +16,8 @@ const ueberProxy = ({ headers: h }) => Boolean(h['x-forwarded-for'] || h['x-real
 export function serve(port = 0) {
   const server = createServer((req, res) => {
     if (ueberProxy(req)) return void res.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' }).end('Nicht öffentlich.')
-    const pfad = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+    let pfad
+    try { pfad = decodeURIComponent(new URL(req.url, 'http://x').pathname) } catch { return void res.writeHead(400).end() }
     if (pfad === '/' && BASE) return void res.writeHead(302, { location: `${BASE}/` }).end()
     let datei = normalize(join(DIST, pfad.startsWith(`${BASE}/`) ? pfad.slice(BASE.length) : '/__fehlt'))
     if (!datei.startsWith(DIST)) return void res.writeHead(403).end()
