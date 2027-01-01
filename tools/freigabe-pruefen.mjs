@@ -15,6 +15,7 @@ const fehler = []
 
 // Nur was hier steht, darf ins Repo. Notizen, Protokolle, Exporte und Bildschirmfotos fallen dadurch von selbst auf.
 const ERLAUBT = [
+  /^docs\/technik\.md$/, /^docs\/bilder\/[\w-]+\.webp$/,
   /^(README|CONTRIBUTING)\.md$/, /^(package|package-lock|tsconfig)\.json$/, /^astro\.config\.mjs$/, /^\.gitignore$/,
   /^\.github\/workflows\/[\w-]+\.yml$/, /^\.githooks\/pre-push$/,
   /^public\/favicon\.svg$/, /^public\/lizenzen\.txt$/, /^src\/schrift\/[\w-]+\.woff2$/, /^public\/fotos\/[\w-]+\.(webp|avif|jpg|png)$/,
@@ -29,7 +30,7 @@ const VERBOTEN = [
 const MAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi
 const MAIL_OK = /@(?:users\.noreply\.github\.com|example\.(?:com|org))$/i
 const NOREPLY = /@users\.noreply\.github\.com$|^noreply@github\.com$/i
-const MAX = 1_000_000
+const MAX = 1_000_000, MAX_FILM = 8_000_000 // der bewegte Rundgang in der README darf größer sein
 
 const zeilen = (text, ort) => text.split('\n').forEach((zeile, i) => {
   for (const [was, r] of VERBOTEN) if (r.test(zeile)) fehler.push(`${ort}:${i + 1}: ${was}`)
@@ -37,7 +38,8 @@ const zeilen = (text, ort) => text.split('\n').forEach((zeile, i) => {
 })
 function pruefe(datei, inhalt, ort = datei) {
   if (!ERLAUBT.some((r) => r.test(datei))) return void fehler.push(`${ort}: gehört nicht ins öffentliche Repo (sonst in ERLAUBT ergänzen)`)
-  if (inhalt.length > MAX) fehler.push(`${ort}: größer als 1 MB`)
+  const max = datei === 'docs/bilder/rundgang.webp' ? MAX_FILM : MAX
+  if (inhalt.length > max) fehler.push(`${ort}: größer als ${max / 1e6} MB`)
   if (/\.(webp|avif|jpg|png)$/.test(datei)) {
     if (/Exif\0\0|EXIF|<x:xmpmeta|[tiz]TXt|tEXt|eXIf/.test(inhalt.toString('latin1'))) fehler.push(`${ort}: enthält Metadaten (Ort, Kamera, Zeit, Text), bitte entfernen`)
     return
